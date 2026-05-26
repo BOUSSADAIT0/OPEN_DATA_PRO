@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Communes françaises — Open Data</title>
+  <title>Open Data — Guide &amp; Recherche de communes</title>
   <style>
     :root {
       --bleu: #000091;
@@ -13,63 +13,75 @@
       --texte-secondaire: #5c5c5c;
       --bordure: #ddd;
       --erreur: #b34040;
-      --succes: #2e7d4a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Segoe UI", system-ui, sans-serif;
       background: var(--gris-fond);
       color: var(--texte);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* —— En-tête —— */
     .bandeau {
       background: var(--bleu);
       color: white;
-      padding: 1.5rem 1rem 2rem;
+      padding: 1.25rem 1rem 1rem;
     }
-    .bandeau-inner {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .bandeau-inner { max-width: 960px; margin: 0 auto; }
     .badge {
       display: inline-block;
       background: rgba(255,255,255,0.2);
-      font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 4px;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.03em;
-    }
-    .bandeau h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
       margin-bottom: 0.5rem;
     }
-    .bandeau .accroche {
-      font-size: 1rem;
-      opacity: 0.95;
-      max-width: 42rem;
-    }
+    .bandeau h1 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+    .bandeau .accroche { font-size: 0.95rem; opacity: 0.95; max-width: 50rem; }
 
-    /* —— Contenu principal —— */
-    .page {
-      max-width: 900px;
-      margin: -1rem auto 2rem;
-      padding: 0 1rem;
-      display: grid;
-      gap: 1rem;
+    .nav-sommaire {
+      background: white;
+      border-bottom: 1px solid var(--bordure);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
-    @media (min-width: 768px) {
-      .page {
-        grid-template-columns: 1fr 280px;
-        align-items: start;
-      }
-      .colonne-principale { grid-column: 1; }
-      .colonne-aide { grid-column: 2; }
+    .nav-sommaire-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      align-items: center;
+    }
+    .nav-sommaire span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--bleu);
+      margin-right: 0.25rem;
+    }
+    .nav-sommaire a {
+      font-size: 0.8rem;
+      color: var(--texte);
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    .nav-sommaire a:hover { background: var(--bleu-clair); color: var(--bleu); }
+
+    .conteneur {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
     .carte {
@@ -80,37 +92,85 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .carte h2 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--bleu);
       margin-bottom: 0.75rem;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
       border-bottom: 2px solid var(--bleu-clair);
     }
-    .carte p, .carte li {
+    .carte h3 {
       font-size: 0.92rem;
-      color: var(--texte-secondaire);
-      margin-bottom: 0.5rem;
+      color: var(--texte);
+      margin: 0.85rem 0 0.4rem;
     }
-    .carte ul { padding-left: 1.2rem; }
-    .carte li { margin-bottom: 0.35rem; }
-
-    /* —— Zone recherche —— */
-    label {
-      display: block;
-      font-weight: 600;
+    .carte p, .carte li {
       font-size: 0.9rem;
-      margin-bottom: 0.35rem;
-    }
-    .aide-champ {
-      font-size: 0.82rem;
       color: var(--texte-secondaire);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.45rem;
     }
-    .ligne-recherche {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .carte ul { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+    .carte li { margin-bottom: 0.3rem; }
+
+    .carte-mise-en-avant {
+      border-left: 4px solid var(--bleu);
+      background: linear-gradient(90deg, var(--bleu-clair) 0%, white 12%);
     }
+
+    details.guide-bloc {
+      border: 1px solid var(--bordure);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+    details.guide-bloc summary {
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--bleu);
+      background: var(--bleu-clair);
+      list-style: none;
+    }
+    details.guide-bloc summary::-webkit-details-marker { display: none; }
+    details.guide-bloc summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    details.guide-bloc[open] summary::before { transform: rotate(90deg); }
+    details.guide-bloc .contenu-bloc {
+      padding: 0.85rem 1rem 1rem;
+      border-top: 1px solid var(--bordure);
+    }
+
+    table.comparaison {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 0.5rem 0;
+    }
+    table.comparaison th, table.comparaison td {
+      border: 1px solid var(--bordure);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+    }
+    table.comparaison th {
+      background: var(--bleu-clair);
+      color: var(--bleu);
+      font-weight: 600;
+    }
+
+    .grille-2 {
+      display: grid;
+      gap: 0.75rem;
+    }
+    @media (min-width: 600px) {
+      .grille-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+    .aide-champ { font-size: 0.82rem; color: var(--texte-secondaire); margin-bottom: 0.65rem; }
+    .ligne-recherche { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     input[type="text"] {
       flex: 1;
       min-width: 200px;
@@ -119,141 +179,102 @@
       border-radius: 8px;
       font-size: 1rem;
     }
-    input:focus {
-      outline: 2px solid var(--bleu);
-      outline-offset: 1px;
-    }
-    button {
-      padding: 0.65rem 1.25rem;
+    input:focus { outline: 2px solid var(--bleu); outline-offset: 1px; }
+    button, .btn-lien {
+      padding: 0.65rem 1.1rem;
       background: var(--bleu);
       color: white;
       border: none;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
-    button:hover { filter: brightness(1.15); }
+    button:hover, .btn-lien:hover { filter: brightness(1.12); }
+    .exemples-villes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .exemples-villes button {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: white;
+      color: var(--bleu);
+      border: 1px solid var(--bleu);
+    }
+    .exemples-villes button:hover { background: var(--bleu-clair); }
 
-    /* —— Résultats —— */
-    #zone-resultats { margin-top: 1.25rem; }
-
+    #zone-resultats { margin-top: 1rem; }
     .etat-vide, .etat-chargement {
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem;
       color: var(--texte-secondaire);
       background: var(--gris-fond);
       border-radius: 8px;
       border: 1px dashed var(--bordure);
     }
-    .etat-vide .icone { font-size: 2rem; margin-bottom: 0.5rem; }
-
     .resume-resultats {
       font-size: 0.9rem;
-      margin-bottom: 1rem;
-      padding: 0.6rem 0.85rem;
+      margin-bottom: 0.75rem;
+      padding: 0.55rem 0.8rem;
       background: var(--bleu-clair);
       border-radius: 6px;
       color: var(--bleu);
     }
-
     .fiche-ville {
       border: 1px solid var(--bordure);
       border-radius: 8px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       overflow: hidden;
     }
     .fiche-entete {
       background: var(--bleu-clair);
-      padding: 0.75rem 1rem;
-      font-size: 1.1rem;
+      padding: 0.65rem 1rem;
       font-weight: 700;
       color: var(--bleu);
     }
     .fiche-corps {
-      padding: 0.85rem 1rem;
+      padding: 0.75rem 1rem;
       display: grid;
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
     @media (min-width: 480px) {
-      .fiche-corps {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .ligne-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      .fiche-corps { grid-template-columns: 1fr 1fr; }
     }
     .libelle {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--texte-secondaire);
       font-weight: 600;
     }
-    .valeur {
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
+    .valeur { font-size: 0.95rem; font-weight: 500; }
     .message-erreur {
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       background: #fdeaea;
       color: var(--erreur);
       border-radius: 8px;
       border-left: 4px solid var(--erreur);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    /* —— Colonne aide —— */
-    .glossaire dt {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--texte);
-      margin-top: 0.65rem;
-    }
-    .glossaire dt:first-child { margin-top: 0; }
-    .glossaire dd {
-      font-size: 0.82rem;
-      color: var(--texte-secondaire);
-      margin-left: 0;
-      margin-bottom: 0.25rem;
-    }
+    .liens-utiles { list-style: none; padding: 0; }
+    .liens-utiles li { margin-bottom: 0.4rem; }
+    .liens-utiles a { color: var(--bleu); font-weight: 500; }
 
-    .etapes {
-      counter-reset: etape;
-      list-style: none;
-      padding: 0;
+    .conclusion-box {
+      background: var(--bleu-clair);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
     }
-    .etapes li {
-      position: relative;
-      padding-left: 2rem;
-      margin-bottom: 0.65rem;
-      font-size: 0.88rem;
-    }
-    .etapes li::before {
-      counter-increment: etape;
-      content: counter(etape);
-      position: absolute;
-      left: 0;
-      width: 1.4rem;
-      height: 1.4rem;
-      background: var(--bleu);
-      color: white;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .conclusion-box p { color: var(--texte); margin-bottom: 0.4rem; }
 
     footer {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto 2rem;
       padding: 0 1rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--texte-secondaire);
       text-align: center;
     }
@@ -262,134 +283,334 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       EN-TÊTE : explique QU'EST-CE que cette page
-  ═══════════════════════════════════════════════════════════ -->
   <header class="bandeau">
     <div class="bandeau-inner">
-      <span class="badge">OPEN DATA · MINI PROJET</span>
-      <h1>Annuaire des communes françaises</h1>
+      <span class="badge">OPEN DATA · GUIDE COMPLET + APPLICATION</span>
+      <h1>Open Data &amp; communes françaises</h1>
       <p class="accroche">
-        Cette page vous permet de <strong>chercher une ville ou un village en France</strong>
-        et d’afficher ses informations officielles : population, code postal, identifiant administratif.
-        Les données viennent directement du gouvernement français — elles sont publiques et gratuites.
+        Cette interface combine un <strong>guide complet sur l'open data</strong> (définition, objectifs, formats, API, RGPD…)
+        et un <strong>outil de recherche</strong> sur les communes via l'API officielle <strong>geo.api.gouv.fr</strong>.
+        Tout est gratuit, public et pédagogique.
       </p>
     </div>
   </header>
 
-  <main class="page">
+  <nav class="nav-sommaire" aria-label="Sommaire de la page">
+    <div class="nav-sommaire-inner">
+      <span>Sommaire :</span>
+      <a href="#recherche">Recherche</a>
+      <a href="#guide">Guide Open Data</a>
+      <a href="#s1">Définition</a>
+      <a href="#s4">Objectifs</a>
+      <a href="#s8">API</a>
+      <a href="#s12">Notre projet</a>
+      <a href="#s14">Conclusion</a>
+    </div>
+  </nav>
 
-    <!-- —— Colonne principale : recherche + résultats —— -->
-    <div class="colonne-principale">
+  <div class="conteneur">
 
-      <!-- Carte : à quoi sert l'interface -->
-      <section class="carte" aria-labelledby="titre-quoi">
-        <h2 id="titre-quoi">À quoi sert cette interface ?</h2>
-        <p>
-          Vous êtes sur un <strong>outil de consultation</strong>, pas un site d’actualité ni une carte météo.
-          Son rôle est simple : vous tapez le nom d’une commune, et l’application interroge une
-          <strong>base de données publique</strong> pour vous montrer les fiches correspondantes.
-        </p>
-        <p>
-          Utile pour comparer des villes, vérifier une population, retrouver un code postal
-          ou découvrir comment fonctionne une <strong>API open data</strong>.
-        </p>
-      </section>
+    <!-- ═══ RECHERCHE (outil pratique) ═══ -->
+    <section class="carte carte-mise-en-avant" id="recherche" aria-labelledby="titre-recherche">
+      <h2 id="titre-recherche">Outil — Rechercher une commune française</h2>
+      <p>
+        <strong>À quoi sert cette partie ?</strong> C'est l'application concrète du guide :
+        vous tapez une ville, l'interface interroge l'API open data et affiche les fiches officielles.
+      </p>
 
-      <!-- Carte : recherche -->
-      <section class="carte" aria-labelledby="titre-recherche">
-        <h2 id="titre-recherche">Rechercher une commune</h2>
+      <label for="ville">Nom de la ville ou du village</label>
+      <p class="aide-champ">
+        Exemples : Lyon, Paris, Marseille, Lille… — Appuyez sur <kbd>Entrée</kbd> ou cliquez sur Rechercher.
+      </p>
 
-        <label for="ville">Nom de la ville ou du village</label>
-        <p class="aide-champ">
-          Saisissez au moins quelques lettres (ex. « Lyon », « Saint-Étienne », « Paris »).
-          Plusieurs communes peuvent avoir un nom proche : tous les résultats s’affichent ci-dessous.
-        </p>
+      <div class="ligne-recherche">
+        <input type="text" id="ville" placeholder="Tapez une commune…" autocomplete="off">
+        <button type="button" onclick="chercher()">Lancer la recherche</button>
+      </div>
 
-        <div class="ligne-recherche">
-          <input
-            type="text"
-            id="ville"
-            placeholder="Ex. Lyon, Lille, Bordeaux…"
-            autocomplete="off"
-            aria-describedby="aide-recherche"
-          >
-          <button type="button" onclick="chercher()">Lancer la recherche</button>
+      <p class="aide-champ" style="margin-top:0.6rem;">Essayer rapidement :</p>
+      <div class="exemples-villes">
+        <button type="button" onclick="rechercherVille('Lyon')">Lyon</button>
+        <button type="button" onclick="rechercherVille('Paris')">Paris</button>
+        <button type="button" onclick="rechercherVille('Marseille')">Marseille</button>
+        <button type="button" onclick="rechercherVille('Bordeaux')">Bordeaux</button>
+      </div>
+
+      <div id="zone-resultats" role="region" aria-live="polite" aria-label="Résultats">
+        <div class="etat-vide" style="margin-top:1rem;">
+          <p><strong>Aucune recherche pour l'instant</strong></p>
+          <p class="aide-champ">Les résultats (nom, code INSEE, population, codes postaux) s'afficheront ici.</p>
         </div>
-        <p id="aide-recherche" class="aide-champ" style="margin-top:0.75rem; margin-bottom:0;">
-          Astuce : appuyez sur <kbd>Entrée</kbd> pour lancer la recherche sans cliquer.
-        </p>
+      </div>
+    </section>
 
-        <div id="zone-resultats" role="region" aria-live="polite" aria-label="Résultats de la recherche">
-          <div class="etat-vide" id="etat-initial">
-            <div class="icone" aria-hidden="true">🔍</div>
-            <p><strong>Aucune recherche pour l’instant</strong></p>
-            <p style="font-size:0.88rem; margin-top:0.35rem;">
-              Tapez un nom de commune ci-dessus, puis cliquez sur « Lancer la recherche ».
-              Les résultats apparaîtront ici, sous forme de fiches détaillées.
+    <!-- ═══ GUIDE OPEN DATA COMPLET ═══ -->
+    <section class="carte" id="guide" aria-labelledby="titre-guide">
+      <h2 id="titre-guide">Guide complet — Tout savoir sur l'Open Data</h2>
+      <p>
+        Ci-dessous, l'intégralité du contenu du document PDF intégré dans l'interface.
+        Cliquez sur chaque section pour l'ouvrir ou la fermer.
+      </p>
+
+      <details class="guide-bloc" id="s1" open>
+        <summary>1. Qu'est-ce que l'open data ?</summary>
+        <div class="contenu-bloc">
+          <p>
+            L'<strong>open data</strong> (données ouvertes) désigne des <strong>informations publiques</strong>
+            mises à disposition <strong>gratuitement</strong>, dans un <strong>format réutilisable</strong>
+            (CSV, JSON, API web), pour que tout le monde puisse les consulter, les analyser ou les intégrer dans des applications.
+          </p>
+          <p>
+            Ce ne sont <strong>pas</strong> des données privées ni des applications payantes.
+            Ce sont souvent des données produites par l'<strong>État</strong>, les <strong>collectivités</strong>
+            ou des organismes publics, accessibles sur des portails comme
+            <a href="https://www.data.gouv.fr/" target="_blank" rel="noopener">data.gouv.fr</a>.
+          </p>
+          <p>
+            <strong>Exemple sur cette page :</strong> l'API
+            <a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">geo.api.gouv.fr</a>
+            fournit la liste officielle des communes françaises (nom, code INSEE, population, codes postaux).
+          </p>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s2">
+        <summary>2. Open data vs autres termes</summary>
+        <div class="contenu-bloc">
+          <table class="comparaison">
+            <thead>
+              <tr><th>Terme</th><th>Signification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Open data</strong></td><td>Données ouvertes et réutilisables par tous</td></tr>
+              <tr><td><strong>Big data</strong></td><td>Très gros volumes de données (pas forcément ouvertes)</td></tr>
+              <tr><td><strong>Open source</strong></td><td>Code logiciel ouvert (ex. Linux, Firefox)</td></tr>
+              <tr><td><strong>Open government</strong></td><td>Transparence de l'action publique</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s3">
+        <summary>3. Les principes fondamentaux</summary>
+        <div class="contenu-bloc">
+          <ul>
+            <li><strong>Accessibilité</strong> — disponibles en ligne, gratuitement.</li>
+            <li><strong>Réutilisabilité</strong> — formats exploitables (CSV, JSON, API).</li>
+            <li><strong>Non-discrimination</strong> — mêmes droits pour tous les utilisateurs.</li>
+            <li><strong>Licence claire</strong> — droits de réutilisation définis.</li>
+            <li><strong>Qualité</strong> — documentation et mise à jour régulières.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s4">
+        <summary>4. Objectifs de l'open data</summary>
+        <div class="contenu-bloc">
+          <ul>
+            <li><strong>Transparence</strong> — comprendre l'action publique et les chiffres officiels.</li>
+            <li><strong>Confiance</strong> — s'appuyer sur des sources vérifiables.</li>
+            <li><strong>Innovation</strong> — permettre la création d'applications et de services.</li>
+            <li><strong>Efficacité</strong> — un référentiel unique pour les administrations.</li>
+            <li><strong>Démocratie</strong> — permettre aux citoyens et journalistes de vérifier les faits.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s5">
+        <summary>5. Qui publie des données ouvertes ?</summary>
+        <div class="contenu-bloc">
+          <ul>
+            <li>État français (ministères, INSEE)</li>
+            <li>Régions, départements, communes</li>
+            <li>Établissements publics (transports, santé, météo)</li>
+            <li>Union européenne — <a href="https://data.europa.eu/" target="_blank" rel="noopener">data.europa.eu</a></li>
+            <li>Organisations internationales (ONU, Banque mondiale)</li>
+            <li>Portail national français — <a href="https://www.data.gouv.fr/" target="_blank" rel="noopener">www.data.gouv.fr</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s6">
+        <summary>6. Types de données disponibles</summary>
+        <div class="contenu-bloc">
+          <div class="grille-2">
+            <ul>
+              <li>Géographie (communes, CP, cartes)</li>
+              <li>Population et démographie</li>
+              <li>Économie et emploi</li>
+            </ul>
+            <ul>
+              <li>Santé (données agrégées, anonymisées)</li>
+              <li>Transports, environnement, éducation</li>
+              <li>Budgets et marchés publics</li>
+            </ul>
+          </div>
+          <p><strong>Notre projet utilise :</strong> la catégorie géographie / communes.</p>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s7">
+        <summary>7. Formats courants</summary>
+        <div class="contenu-bloc">
+          <table class="comparaison">
+            <thead>
+              <tr><th>Format</th><th>Usage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CSV</strong></td><td>Tableaux (Excel, statistiques)</td></tr>
+              <tr><td><strong>JSON</strong></td><td>Web, API, applications</td></tr>
+              <tr><td><strong>GeoJSON</strong></td><td>Cartes et coordonnées GPS</td></tr>
+              <tr><td><strong>API REST</strong></td><td>Données en temps réel (comme notre recherche)</td></tr>
+              <tr><td><strong>PDF</strong></td><td>Lecture humaine — moins adapté à la réutilisation automatique</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s8" open>
+        <summary>8. Qu'est-ce qu'une API ?</summary>
+        <div class="contenu-bloc">
+          <p>
+            Une <strong>API</strong> (Interface de Programmation) permet à un programme — par exemple ce site web —
+            d'<strong>interroger un serveur</strong> et de recevoir une <strong>réponse structurée</strong> (souvent en JSON).
+          </p>
+          <p>
+            <strong>Exemple concret (recherche ci-dessus) :</strong> requête sur le nom « Lyon » →
+            réponse avec nom, code INSEE, population, codes postaux.
+          </p>
+          <p><strong>Technologies de ce mini-projet :</strong> HTML, CSS, JavaScript, <code>fetch()</code>, API REST, JSON.</p>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s9">
+        <summary>9. Licences et droits d'usage</summary>
+        <div class="contenu-bloc">
+          <p>
+            Chaque jeu de données possède une <strong>licence</strong> qui précise si l'on peut réutiliser,
+            modifier ou commercialiser les données.
+          </p>
+          <p>
+            En France, la <strong>Licence Ouverte</strong> autorise en général une large réutilisation
+            avec <strong>mention de la source</strong>.
+          </p>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s10">
+        <summary>10. Open data et protection des données (RGPD)</summary>
+        <div class="contenu-bloc">
+          <p>L'open data ne signifie <strong>pas</strong> « tout publier ».</p>
+          <ul>
+            <li><strong>Interdit :</strong> données personnelles identifiables (nom + adresse, dossiers médicaux nominatifs).</li>
+            <li><strong>Autorisé :</strong> statistiques agrégées (ex. population totale d'une ville).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s11">
+        <summary>11. Limites et défis</summary>
+        <div class="contenu-bloc">
+          <ul>
+            <li>Données incomplètes ou obsolètes</li>
+            <li>Formats peu exploitables (PDF scannés)</li>
+            <li>Absence d'API pour certains jeux de données</li>
+            <li>Courbe d'apprentissage technique (JSON, programmation)</li>
+            <li>Qualité variable selon le producteur</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s12" open>
+        <summary>12. Notre mini-projet — ce que fait cette interface</summary>
+        <div class="contenu-bloc">
+          <ol class="etapes" style="list-style:none; padding:0;">
+            <li style="margin-bottom:0.5rem;"><strong>1.</strong> Interface = outil de recherche de communes françaises.</li>
+            <li style="margin-bottom:0.5rem;"><strong>2.</strong> L'utilisateur saisit le nom d'une ville.</li>
+            <li style="margin-bottom:0.5rem;"><strong>3.</strong> La page interroge l'API <code>geo.api.gouv.fr</code>.</li>
+            <li style="margin-bottom:0.5rem;"><strong>4.</strong> Affichage : nom, code INSEE, population, codes postaux.</li>
+          </ol>
+          <p>
+            <strong>Intérêt pédagogique :</strong> démontrer l'usage réel de l'open data avec peu de code,
+            sans base de données payante ni inscription.
+          </p>
+          <a href="#recherche" class="btn-lien">↑ Tester la recherche maintenant</a>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s13">
+        <summary>13. Glossaire</summary>
+        <div class="contenu-bloc">
+          <table class="comparaison">
+            <tbody>
+              <tr><td><strong>Jeu de données</strong></td><td>Ensemble cohérent d'informations (ex. toutes les communes)</td></tr>
+              <tr><td><strong>Métadonnées</strong></td><td>Informations sur les données (date, auteur, description)</td></tr>
+              <tr><td><strong>Code INSEE</strong></td><td>Identifiant officiel à 5 chiffres d'une commune</td></tr>
+              <tr><td><strong>REST</strong></td><td>Style standard d'API web (requête URL → réponse)</td></tr>
+              <tr><td><strong>Réutilisation</strong></td><td>Exploiter les données dans un autre contexte (app, étude)</td></tr>
+              <tr><td><strong>Producteur</strong></td><td>Organisme qui publie les données (État, collectivité…)</td></tr>
+              <tr><td><strong>Open data</strong></td><td>Données publiques ouvertes et réutilisables gratuitement</td></tr>
+              <tr><td><strong>fetch()</strong></td><td>Fonction JavaScript pour appeler une API depuis le navigateur</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="guide-bloc" id="s14">
+        <summary>14. Conclusion</summary>
+        <div class="contenu-bloc">
+          <div class="conclusion-box">
+            <p>
+              L'<strong>open data</strong> transforme l'information publique en <strong>ressource partagée</strong> :
+              accessible, réutilisable et utile pour tous. Elle soutient la transparence, l'innovation et la confiance dans les institutions.
+            </p>
+            <p>
+              <strong>Cette interface</strong> illustre ce principe : en quelques lignes de JavaScript, on crée un service utile
+              à partir de données officielles gratuites. C'est l'essence de l'open data : des données publiques qui deviennent
+              des outils concrets pour les citoyens et les développeurs.
             </p>
           </div>
         </div>
-      </section>
-    </div>
+      </details>
 
-    <!-- —— Colonne latérale : comment ça marche + glossaire —— -->
-    <aside class="colonne-aide">
+      <details class="guide-bloc" id="s15">
+        <summary>15. Liens utiles</summary>
+        <div class="contenu-bloc">
+          <ul class="liens-utiles">
+            <li><a href="https://www.data.gouv.fr/" target="_blank" rel="noopener">data.gouv.fr</a> — portail national des données ouvertes</li>
+            <li><a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">geo.api.gouv.fr</a> — API communes (utilisée ici)</li>
+            <li><a href="https://data.europa.eu/" target="_blank" rel="noopener">data.europa.eu</a> — données ouvertes européennes</li>
+          </ul>
+        </div>
+      </details>
+    </section>
 
-      <section class="carte" aria-labelledby="titre-comment">
-        <h2 id="titre-comment">Comment ça marche ?</h2>
-        <ol class="etapes">
-          <li>Vous entrez le nom d’une commune française.</li>
-          <li>La page envoie une requête à l’API <strong>geo.api.gouv.fr</strong>.</li>
-          <li>L’API renvoie la liste des communes qui correspondent.</li>
-          <li>Chaque commune s’affiche dans une fiche avec ses détails.</li>
-        </ol>
-      </section>
+    <!-- Comprendre les résultats de recherche -->
+    <section class="carte" aria-labelledby="titre-resultats-aide">
+      <h2 id="titre-resultats-aide">Comprendre les informations affichées après une recherche</h2>
+      <div class="grille-2">
+        <div>
+          <h3>Nom de la commune</h3>
+          <p>Nom officiel enregistré par l'État.</p>
+          <h3>Code INSEE</h3>
+          <p>Identifiant unique à 5 chiffres (ex. 69123 pour Lyon).</p>
+        </div>
+        <div>
+          <h3>Population</h3>
+          <p>Nombre d'habitants (INSEE). Peut être absente pour petites communes.</p>
+          <h3>Codes postaux</h3>
+          <p>Un ou plusieurs CP ; les grandes villes en ont plusieurs.</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="carte" aria-labelledby="titre-glossaire">
-        <h2 id="titre-glossaire">Comprendre les informations affichées</h2>
-        <dl class="glossaire">
-          <dt>Nom de la commune</dt>
-          <dd>Le nom officiel de la ville ou du village tel qu’enregistré par l’État.</dd>
-
-          <dt>Code INSEE</dt>
-          <dd>
-            Un identifiant unique à 5 chiffres pour chaque commune en France
-            (ex. 69123 pour Lyon). Sert aux statistiques et à l’administration.
-          </dd>
-
-          <dt>Population</dt>
-          <dd>
-            Nombre d’habitants recensés. Donnée mise à jour par l’INSEE ;
-            peut être absente pour certaines très petites communes.
-          </dd>
-
-          <dt>Codes postaux</dt>
-          <dd>
-            Un ou plusieurs codes postaux associés à la commune.
-            Les grandes villes peuvent en avoir plusieurs (ex. Paris : 75001 à 75020).
-          </dd>
-
-          <dt>Open data</dt>
-          <dd>
-            Données ouvertes = informations publiques réutilisables gratuitement
-            par tous (citoyens, développeurs, entreprises).
-          </dd>
-
-          <dt>API</dt>
-          <dd>
-            Interface technique qui permet à cette page de récupérer les données
-            automatiquement, sans les saisir à la main.
-          </dd>
-        </dl>
-      </section>
-
-    </aside>
-  </main>
+  </div>
 
   <footer>
-    Données : <a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">geo.api.gouv.fr</a>
-    · Projet pédagogique · JavaScript (fetch) · Sans inscription · Gratuit
+    Open Data — Guide intégré + Recherche communes ·
+    <a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">geo.api.gouv.fr</a> ·
+    <a href="https://www.data.gouv.fr/" target="_blank" rel="noopener">data.gouv.fr</a> ·
+    JavaScript fetch() · Gratuit · Sans inscription
   </footer>
 
   <script>
@@ -397,16 +618,19 @@
       if (e.key === "Enter") chercher();
     });
 
+    function rechercherVille(nom) {
+      document.getElementById("ville").value = nom;
+      chercher();
+      document.getElementById("recherche").scrollIntoView({ behavior: "smooth" });
+    }
+
     function afficherMessage(html) {
       document.getElementById("zone-resultats").innerHTML = html;
     }
 
     function formaterPopulation(n) {
       if (n == null) return { texte: "Non renseignée", detail: "Donnée indisponible dans la base" };
-      return {
-        texte: n.toLocaleString("fr-FR") + " habitants",
-        detail: "Recensement officiel (INSEE)"
-      };
+      return { texte: n.toLocaleString("fr-FR") + " habitants", detail: "Recensement officiel (INSEE)" };
     }
 
     async function chercher() {
@@ -417,7 +641,7 @@
         afficherMessage(`
           <div class="message-erreur" role="alert">
             <strong>Champ vide</strong><br>
-            Veuillez taper le nom d’une commune avant de lancer la recherche.
+            Veuillez taper le nom d'une commune avant de lancer la recherche.
           </div>
         `);
         return;
@@ -426,8 +650,8 @@
       afficherMessage(`
         <div class="etat-chargement">
           <p><strong>Recherche en cours…</strong></p>
-          <p style="font-size:0.88rem; margin-top:0.35rem;">
-            Interrogation de la base open data pour « ${escapeHtml(ville)} »
+          <p class="aide-champ" style="margin-top:0.35rem;">
+            Interrogation open data (geo.api.gouv.fr) pour « ${escapeHtml(ville)} »
           </p>
         </div>
       `);
@@ -435,19 +659,15 @@
       try {
         const url = `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(ville)}&fields=nom,code,population,codesPostaux&limit=15`;
         const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error("Le serveur a répondu avec une erreur (code " + response.status + ").");
-        }
+        if (!response.ok) throw new Error("Erreur serveur (code " + response.status + ").");
 
         const data = await response.json();
 
         if (data.length === 0) {
           afficherMessage(`
             <div class="message-erreur" role="alert">
-              <strong>Aucun résultat</strong><br>
-              Aucune commune française ne correspond à « ${escapeHtml(ville)} ».
-              Vérifiez l’orthographe ou essayez un nom plus court (ex. « Saint » au lieu du nom complet).
+              <strong>Aucun résultat</strong> pour « ${escapeHtml(ville)} ».
+              Vérifiez l'orthographe ou essayez un nom plus court.
             </div>
           `);
           return;
@@ -455,35 +675,32 @@
 
         let html = `
           <div class="resume-resultats">
-            <strong>${data.length}</strong> commune(s) trouvée(s) pour « ${escapeHtml(ville)} »
-            — détail de chaque fiche ci-dessous
+            <strong>${data.length}</strong> commune(s) trouvée(s) — données officielles open data
           </div>
         `;
 
-        data.forEach((v, index) => {
+        data.forEach((v, i) => {
           const pop = formaterPopulation(v.population);
-          const cp = v.codesPostaux && v.codesPostaux.length
-            ? v.codesPostaux.join(", ")
-            : "—";
-          const cpDetail = v.codesPostaux && v.codesPostaux.length > 1
-            ? "Cette commune couvre plusieurs codes postaux"
-            : "Code postal principal de la commune";
+          const cp = v.codesPostaux?.length ? v.codesPostaux.join(", ") : "—";
+          const cpDetail = v.codesPostaux?.length > 1
+            ? "Plusieurs codes postaux pour cette commune"
+            : "Code postal de la commune";
 
           html += `
-            <article class="fiche-ville" aria-label="Fiche ${index + 1} : ${escapeHtml(v.nom)}">
+            <article class="fiche-ville">
               <div class="fiche-entete">${escapeHtml(v.nom)}</div>
               <div class="fiche-corps">
-                <div class="ligne-info">
+                <div>
                   <span class="libelle">Code INSEE</span>
                   <span class="valeur">${escapeHtml(v.code)}</span>
-                  <span class="aide-champ" style="margin:0;">Identifiant administratif unique</span>
+                  <span class="aide-champ" style="margin:0;">Identifiant administratif</span>
                 </div>
-                <div class="ligne-info">
+                <div>
                   <span class="libelle">Population</span>
                   <span class="valeur">${escapeHtml(pop.texte)}</span>
                   <span class="aide-champ" style="margin:0;">${escapeHtml(pop.detail)}</span>
                 </div>
-                <div class="ligne-info" style="grid-column: 1 / -1;">
+                <div style="grid-column:1/-1;">
                   <span class="libelle">Codes postaux</span>
                   <span class="valeur">${escapeHtml(cp)}</span>
                   <span class="aide-champ" style="margin:0;">${escapeHtml(cpDetail)}</span>
@@ -497,11 +714,7 @@
       } catch (err) {
         afficherMessage(`
           <div class="message-erreur" role="alert">
-            <strong>Connexion impossible</strong><br>
-            ${escapeHtml(err.message)}<br><br>
-            <span style="font-size:0.85rem;">
-              Vérifiez votre connexion Internet. L’API doit être accessible depuis votre navigateur.
-            </span>
+            <strong>Connexion impossible</strong><br>${escapeHtml(err.message)}
           </div>
         `);
       }
